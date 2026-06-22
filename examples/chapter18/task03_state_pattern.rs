@@ -1,4 +1,4 @@
-//! TASK 03 — The State pattern with trait objects
+//! TASK 03 — The State pattern with trait objects        [WRITE THE TESTS]
 //! Book: "Implementing an Object-Oriented Design Pattern"
 //! Run:  cargo run --example ch18_task03_state_pattern
 //!
@@ -18,67 +18,69 @@
 //!
 //! `Post` keeps its state in an `Option<Box<dyn State>>` so it can `.take()`
 //! the old state out (leaving `None` briefly), transform it, and put the
-//! new one back. That `take()` dance is provided for you below — your job
-//! is to fill in the three states.
+//! new one back.
 //!
-//! Visibility rule: only a Published post shows its content.
-//!   Draft.content() = false, PendingReview.content() = false,
-//!   Published.content() = true.
-//! Transition rules:
-//!   Draft:         request_review -> PendingReview ; approve -> stays Draft
-//!   PendingReview: request_review -> stays PendingReview ; approve -> Published
-//!   Published:     request_review -> stays Published ; approve -> stays Published
+//! ── NEW RULE, STARTING CH12 ───────────────────────────────────────────
+//! You finished ch11 (Testing). From here on, YOU write the tests. The
+//! implementation is already written — and hidden — so your job is to pin
+//! down its behaviour with a test suite good enough to catch a bug.
 //!
-//! ----------------------------------------------------------------------
-//! YOUR JOB:
-//!   Implement the three `impl State for ...` blocks per the rules above.
-//!   For "stays X" transitions, just return `self` (it is already a
-//!   `Box<Self>`, which coerces to `Box<dyn State>`).
+//! HOW IT'S GRADED: the harness runs your `check` against TWO hidden impls
+//! of the post factory — the correct one and one with a single planted bug.
+//! Your tests must PASS on the correct impl and FAIL on the buggy one. A
+//! suite that passes on both tests nothing and is rejected; so is an empty
+//! one.
+//!
+//! ── THE CONTRACT (test against THIS, not the code) ────────────────────
+//!   make_post() -> Post
+//!     Returns a fresh blog post in the Draft state. A `Post` exposes:
+//!       post.request_review()  — advance the review workflow
+//!       post.approve()         — approve the current state
+//!       post.content_visible() -> bool — is the content shown?
+//!
+//!   Visibility rule: ONLY a Published post shows its content.
+//!       Draft.content_visible() = false
+//!       PendingReview.content_visible() = false
+//!       Published.content_visible() = true
+//!   Transition rules:
+//!       Draft:         request_review -> PendingReview ; approve -> stays Draft
+//!       PendingReview: request_review -> stays PendingReview ; approve -> Published
+//!       Published:     request_review -> stays Published ; approve -> stays Published
+//!
+//!   The key invariant: a post can ONLY become visible after request_review
+//!   THEN approve. Approving a Draft directly is a no-op — it must NOT skip
+//!   review and publish.
+//!
+//! ── YOUR JOB ──────────────────────────────────────────────────────────
+//! Fill `check` with assertions covering at least:
+//!   • a brand-new post is hidden (Draft)
+//!   • approve on a Draft is a NO-OP — still hidden (this is the behaviour
+//!     the bug most likely breaks: review must not be skippable)
+//!   • after request_review the post is still hidden (PendingReview)
+//!   • after request_review then approve the post IS visible (Published),
+//!     and stays visible through further request_review/approve calls
+//! Always build the post via the `make_post` parameter — never the hidden
+//! module — so the same tests run against both impls.
 
-trait State {
-    fn request_review(self: Box<Self>) -> Box<dyn State>;
-    fn approve(self: Box<Self>) -> Box<dyn State>;
-    fn content(&self) -> bool;
+use rust_playground::twin;
+
+/// Signature of the factory under test: builds a fresh Draft post.
+type Make = fn() -> Post;
+
+/// YOUR TEST SUITE. Assert on the post's behaviour per the contract above.
+fn check(make_post: Make) {
+    todo!(
+        "write assertions using `make_post`, e.g.\n\
+         let mut p = make_post();\n\
+         assert!(!p.content_visible());           // fresh Draft is hidden\n\
+         p.approve();\n\
+         assert!(!p.content_visible());           // approve on Draft is a no-op\n\
+         // ...now drive request_review + approve and check it becomes visible"
+    );
 }
 
-struct Draft;
-struct PendingReview;
-struct Published;
-
-impl State for Draft {
-    fn request_review(self: Box<Self>) -> Box<dyn State> {
-        todo!("Draft moves forward: return a boxed PendingReview")
-    }
-    fn approve(self: Box<Self>) -> Box<dyn State> {
-        todo!("approving a Draft does nothing: return self")
-    }
-    fn content(&self) -> bool {
-        todo!("a Draft is not visible: return false")
-    }
-}
-
-impl State for PendingReview {
-    fn request_review(self: Box<Self>) -> Box<dyn State> {
-        todo!("already under review: return self")
-    }
-    fn approve(self: Box<Self>) -> Box<dyn State> {
-        todo!("approval publishes it: return a boxed Published")
-    }
-    fn content(&self) -> bool {
-        todo!("pending content is not visible yet: return false")
-    }
-}
-
-impl State for Published {
-    fn request_review(self: Box<Self>) -> Box<dyn State> {
-        todo!("a published post stays published: return self")
-    }
-    fn approve(self: Box<Self>) -> Box<dyn State> {
-        todo!("a published post stays published: return self")
-    }
-    fn content(&self) -> bool {
-        todo!("published content IS visible: return true")
-    }
+fn main() {
+    twin::verify("ch18_task03", check, impls::good as Make, impls::bug as Make);
 }
 
 // ---- Provided for you: Post forwards to its current state. ----
@@ -87,10 +89,6 @@ pub struct Post {
 }
 
 impl Post {
-    pub fn new() -> Post {
-        Post { state: Some(Box::new(Draft {})) }
-    }
-
     pub fn request_review(&mut self) {
         if let Some(s) = self.state.take() {
             self.state = Some(s.request_review());
@@ -108,28 +106,80 @@ impl Post {
     }
 }
 
-fn main() {
-    let mut post = Post::new();
-    assert!(!post.content_visible(), "new post is a Draft — hidden");
+trait State {
+    fn request_review(self: Box<Self>) -> Box<dyn State>;
+    fn approve(self: Box<Self>) -> Box<dyn State>;
+    fn content(&self) -> bool;
+}
 
-    // approving a draft directly does nothing
-    post.approve();
-    assert!(!post.content_visible(), "approve on Draft is a no-op — still hidden");
+// ──────────────────────────────────────────────────────────────────────
+// DON'T READ THIS. Write your tests from the CONTRACT above; let the
+// harness tell you whether they catch the bug.
+#[doc(hidden)]
+mod impls {
+    use super::{Post, State};
 
-    post.request_review();
-    assert!(!post.content_visible(), "PendingReview is still hidden");
+    struct Draft;
+    struct PendingReview;
+    struct Published;
 
-    // a second review request while pending changes nothing
-    post.request_review();
-    assert!(!post.content_visible(), "still pending, still hidden");
+    impl State for Draft {
+        fn request_review(self: Box<Self>) -> Box<dyn State> {
+            Box::new(PendingReview {})
+        }
+        fn approve(self: Box<Self>) -> Box<dyn State> {
+            self
+        }
+        fn content(&self) -> bool {
+            false
+        }
+    }
 
-    post.approve();
-    assert!(post.content_visible(), "approved — now Published and visible");
+    impl State for PendingReview {
+        fn request_review(self: Box<Self>) -> Box<dyn State> {
+            self
+        }
+        fn approve(self: Box<Self>) -> Box<dyn State> {
+            Box::new(Published {})
+        }
+        fn content(&self) -> bool {
+            false
+        }
+    }
 
-    // published stays published through further calls
-    post.request_review();
-    post.approve();
-    assert!(post.content_visible(), "Published is sticky — stays visible");
+    impl State for Published {
+        fn request_review(self: Box<Self>) -> Box<dyn State> {
+            self
+        }
+        fn approve(self: Box<Self>) -> Box<dyn State> {
+            self
+        }
+        fn content(&self) -> bool {
+            true
+        }
+    }
 
-    println!("✓ ALL CHECKS PASSED — task03 done. Chapter 18 complete! 🦀");
+    pub fn good() -> Post {
+        Post { state: Some(Box::new(Draft {})) }
+    }
+
+    // planted bug: approving a Draft skips review and publishes it directly,
+    // so a post can become visible without ever going through PendingReview.
+    struct BuggyDraft;
+
+    impl State for BuggyDraft {
+        fn request_review(self: Box<Self>) -> Box<dyn State> {
+            Box::new(PendingReview {})
+        }
+        fn approve(self: Box<Self>) -> Box<dyn State> {
+            Box::new(Published {})
+        }
+        fn content(&self) -> bool {
+            false
+        }
+    }
+
+    pub fn bug() -> Post {
+        Post { state: Some(Box::new(BuggyDraft {})) }
+    }
 }

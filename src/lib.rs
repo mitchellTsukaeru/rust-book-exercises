@@ -43,3 +43,11 @@
 //! Adding a chapter: mkdir examples/chapterNN, drop taskMM_*.rs files in,
 //! add a [[example]] entry per file to Cargo.toml (name them chNN_*).
 //! Solutions: ask and they appear in examples/chapterNN/solutions/.
+//!
+//! ── ch12+ flip: YOU write the tests ───────────────────────────────────
+//!   After ch11 (Testing) the tasks invert: the implementation is given
+//!   and hidden, and you write the test suite. The `twin` harness grades
+//!   it by running your tests against a correct impl (must pass) and a
+//!   buggy one (must fail). See the `twin` module.
+
+pub mod twin;
