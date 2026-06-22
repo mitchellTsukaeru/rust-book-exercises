@@ -1,4 +1,4 @@
-//! TASK 02 — Deref: make your own type behave like a pointer
+//! TASK 02 — Deref: make your own type behave like a pointer   [WRITE THE TESTS]
 //! Book: "Treating Smart Pointers Like Regular References with Deref"
 //! Run:  cargo run --example ch15_task02_deref_mybox
 //!
@@ -18,29 +18,86 @@
 //! the compiler chains deref calls for you, so functions taking `&T`
 //! accept `&MyBox<T>` with no fuss.
 //!
-//! ----------------------------------------------------------------------
-//! YOUR JOB:
-//!   1. Define `struct MyBox<T>(T)` and an associated `new` constructor.
-//!   2. Implement `Deref for MyBox<T>` so `*mybox` yields the inner value.
-//!   3. `greet(name: &str) -> String` returning a greeting (already half
-//!      done below). It must accept `&MyBox<String>` via deref coercion.
+//! ── NEW RULE, STARTING CH12 ───────────────────────────────────────────
+//! You finished ch11 (Testing). From here on, YOU write the tests. The
+//! implementation is already written — and hidden — so your job is to pin
+//! down its behaviour with a test suite good enough to catch a bug.
+//!
+//! HOW IT'S GRADED: the harness runs your `check` against TWO hidden impls
+//! of `greet` — the correct one and one with a single planted bug. Your
+//! tests must PASS on the correct impl and FAIL on the buggy one. A suite
+//! that passes on both tests nothing and is rejected; so is an empty one.
+//!
+//! ── THE CONTRACT (test against THIS, not the code) ────────────────────
+//!   greet(name: &MyBox<String>) -> String
+//!     Returns the greeting `"Hello, {name}!"` where `{name}` is the inner
+//!     String of the `MyBox`. The fact that `greet` accepts a
+//!     `&MyBox<String>` at all proves DEREF COERCION works: the compiler
+//!     chains `&MyBox<String>` -> `&String` -> `&str` for the `&str` param.
+//!       - greet(MyBox::new("Ferris")) == "Hello, Ferris!"
+//!       - the greeting starts with "Hello, ", ends with "!", and embeds
+//!         the exact name in between — no truncation, no extra/missing
+//!         punctuation.
+//!     Distinct names produce distinct greetings; an empty name still
+//!     produces "Hello, !".
+//!
+//! ── YOUR JOB ──────────────────────────────────────────────────────────
+//! Fill `check` with assertions covering at least:
+//!   • a normal name → exact greeting "Hello, Ferris!"
+//!   • the EXACT punctuation/format — leading "Hello, " AND trailing "!"
+//!     (this is the behaviour the bug most likely breaks)
+//!   • a different name produces a different, correct greeting
+//!   • an empty name → "Hello, !"
+//! Always go through the `greet` parameter — never the hidden module — so
+//! the same tests run against both impls. Build inputs with `MyBox::new`.
 
+use rust_playground::twin;
 use std::ops::Deref;
 
-// TODO 1: define MyBox<T> and its `new` constructor.
+/// The book's stripped-down Box. Exposed so your tests can build inputs.
+pub struct MyBox<T>(T);
+impl<T> MyBox<T> {
+    pub fn new(x: T) -> MyBox<T> {
+        MyBox(x)
+    }
+}
+impl<T> Deref for MyBox<T> {
+    type Target = T;
+    fn deref(&self) -> &T {
+        &self.0
+    }
+}
 
-// TODO 2: impl Deref for MyBox<T> (Target = T, deref returns &self.0).
+/// Signature of the function under test.
+type Greet = fn(&MyBox<String>) -> String;
 
-fn greet(name: &str) -> String {
-    todo!("return a greeting string that includes name, e.g. Hello plus name")
+/// YOUR TEST SUITE. Assert on `greet`'s behaviour per the contract above.
+fn check(greet: Greet) {
+    todo!(
+        "write assertions using `greet`, e.g.\n\
+         let name = MyBox::new(String::from(\"Ferris\"));\n\
+         assert_eq!(greet(&name), \"Hello, Ferris!\");\n\
+         // ...now pin down the exact \"Hello, \" prefix and \"!\" suffix,\n\
+         // a second distinct name, and the empty-name case"
+    );
 }
 
 fn main() {
-    let boxed = MyBox::new(5);
-    assert_eq!(*boxed, 5, "deref the MyBox to read the inner value");
+    twin::verify("ch15_task02", check, impls::good as Greet, impls::bug as Greet);
+}
 
-    let name = MyBox::new(String::from("Ferris"));
-    // deref coercion: &MyBox<String> -> &String -> &str, all automatic
-    assert_eq!(greet(&name), "Hello, Ferris!", "deref coercion feeds &MyBox<String> to a &str param");
-    println!("✓ ALL CHECKS PASSED — task02 done. Next: cargo run --example ch15_task03_rc_shared");
+// ──────────────────────────────────────────────────────────────────────
+// DON'T READ THIS. Write your tests from the CONTRACT above; let the
+// harness tell you whether they catch the bug.
+#[doc(hidden)]
+mod impls {
+    use super::MyBox;
+    pub fn good(name: &MyBox<String>) -> String {
+        // deref coercion: &MyBox<String> -> &String -> &str
+        format!("Hello, {}!", name as &str)
+    }
+    pub fn bug(name: &MyBox<String>) -> String {
+        // planted bug: drops the trailing "!"
+        format!("Hello, {}", name as &str)
+    }
 }

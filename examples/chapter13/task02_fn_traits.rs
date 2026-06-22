@@ -1,4 +1,4 @@
-//! TASK 02 — The three closure traits: Fn, FnMut, FnOnce
+//! TASK 02 — The three closure traits: Fn, FnMut, FnOnce          [WRITE THE TESTS]
 //! Book: "Moving Captured Values Out of Closures and the Fn Traits"
 //! Run:  cargo run --example ch13_task02_fn_traits
 //!
@@ -13,30 +13,74 @@
 //!
 //!     fn run_twice<F: FnMut()>(mut f: F) { f(); f(); }
 //!
-//! Here we count calls. We use `Cell<i32>` so the closure can mutate shared
-//! state through a shared `&` capture (interior mutability) — that keeps the
-//! example simple and the count observable after the calls.
+//! The function under test here, `call_twice`, takes a `&mut dyn FnMut()` and
+//! must invoke it EXACTLY twice. Because the closure mutably borrows state,
+//! you can pass one that bumps a counter and observe how many times it ran.
 //!
-//! ----------------------------------------------------------------------
-//! YOUR JOB:
-//!   1. `call_twice<F: FnMut()>(mut f: F)`  — invoke `f` exactly twice.
-//!   2. In `main`, build a closure that does `counter.set(counter.get()+1)`
-//!      capturing `&counter`, and pass it to `call_twice`. HINT:
-//!      let bump = || counter.set(counter.get() + 1);
+//! ── NEW RULE, STARTING CH12 ───────────────────────────────────────────
+//! You finished ch11 (Testing). From here on, YOU write the tests. The
+//! implementation is already written — and hidden — so your job is to pin
+//! down its behaviour with a test suite good enough to catch a bug.
+//!
+//! HOW IT'S GRADED: the harness runs your `check` against TWO hidden impls
+//! of `call_twice` — the correct one and one with a single planted bug. Your
+//! tests must PASS on the correct impl and FAIL on the buggy one. A suite
+//! that passes on both tests nothing and is rejected; so is an empty one.
+//!
+//! ── THE CONTRACT (test against THIS, not the code) ────────────────────
+//!   call_twice(f: &mut dyn FnMut())
+//!     Invokes `f` EXACTLY twice — no more, no fewer. Each invocation is a
+//!     plain call to `f()`. It must work with a closure that mutates state
+//!     through its captures (it takes `FnMut`), and the two calls happen in
+//!     sequence so a counter starting at 0 ends at 2.
+//!
+//! ── YOUR JOB ──────────────────────────────────────────────────────────
+//! Fill `check` with assertions covering at least:
+//!   • a counter closure bumped from 0 — after call_twice it must equal 2
+//!     (this is the behaviour the bug most likely breaks: wrong call count)
+//!   • starting from a non-zero value (e.g. 10 → 12) so you test the COUNT
+//!     of calls, not just "non-zero"
+//!   • that the closure really is invoked (count changed, not left at start)
+//!   • a closure pushing a marker each call → the result has length 2
+//! Always go through the `call_twice` parameter — never the hidden module —
+//! so the same tests run against both impls.
 
-use std::cell::Cell;
+use rust_playground::twin;
 
-fn call_twice<F: FnMut()>(mut f: F) {
-    todo!("call f, then call f again")
+/// Signature of the function under test.
+type CallTwice = fn(&mut dyn FnMut());
+
+/// YOUR TEST SUITE. Assert on `call_twice`'s behaviour per the contract above.
+fn check(call_twice: CallTwice) {
+    todo!(
+        "write assertions using `call_twice`, e.g.\n\
+         let mut n = 0;\n\
+         call_twice(&mut || n += 1);\n\
+         assert_eq!(n, 2);\n\
+         // ...now test from a non-zero start and the count of calls"
+    );
 }
 
 fn main() {
-    let counter = Cell::new(0);
+    twin::verify(
+        "ch13_task02",
+        check,
+        impls::good as CallTwice,
+        impls::bug as CallTwice,
+    );
+}
 
-    // TODO 2: closure capturing &counter that increments it.
-    let bump = todo!("a closure || that sets counter to counter.get() + 1");
-
-    call_twice(bump);
-    assert_eq!(counter.get(), 2, "closure ran twice, count went 0 -> 2");
-    println!("✓ ALL CHECKS PASSED — task02 done. Next: cargo run --example ch13_task03_iterator_adapters");
+// ──────────────────────────────────────────────────────────────────────
+// DON'T READ THIS. Write your tests from the CONTRACT above; let the
+// harness tell you whether they catch the bug.
+#[doc(hidden)]
+mod impls {
+    pub fn good(f: &mut dyn FnMut()) {
+        f();
+        f();
+    }
+    pub fn bug(f: &mut dyn FnMut()) {
+        // planted bug: calls the closure only once, not twice.
+        f();
+    }
 }

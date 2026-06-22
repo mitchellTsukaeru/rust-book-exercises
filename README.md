@@ -13,6 +13,17 @@ Each task is a standalone file with three parts:
 Fill the stubs until the program prints `✓ ALL CHECKS PASSED`. A broken task
 never blocks another — do them in any order.
 
+### After ch11, the tasks flip: *you* write the tests
+
+ch11 is the Testing chapter. From **ch12 on**, most tasks invert the model: the
+implementation is already written (and hidden), and **you write the test
+suite**. A buggy-twin harness grades it — it runs your tests against a correct
+implementation (they must **pass**) and against one with a single planted bug
+(they must **fail**, i.e. catch it). A suite that passes on both tests nothing
+and is rejected, as is an empty one. Read the `THE CONTRACT` block in each
+file's header and fill `check(...)`. (A few ch12+ tasks — concurrency timing,
+pure-syntax drills — stay author-checked, since a buggy twin isn't meaningful.)
+
 ## Quick start
 
 ```bash

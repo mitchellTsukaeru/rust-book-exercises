@@ -1,4 +1,4 @@
-//! TASK 03 — The newtype pattern & type aliases
+//! TASK 03 — The newtype pattern & type aliases             [WRITE THE TESTS]
 //! Book: "Using the Newtype Pattern..." + "Creating Type Synonyms with Type Aliases"
 //! Run:  cargo run --example ch20_task03_newtype_and_alias
 //!
@@ -20,26 +20,66 @@
 //! Aliases just shorten long types (e.g. `Box<dyn Fn() ...>`); they give
 //! no extra type safety. Newtype gives safety; alias gives brevity.
 //!
-//! ----------------------------------------------------------------------
-//! YOUR JOB:
-//!   1. Define newtype `struct Meters(f64)` and `impl` a method
-//!      `to_cm(&self) -> f64` returning the value times 100.
-//!   2. Define a type alias `Pair` for `(i32, i32)`.
-//!   3. `sum_pair(p: Pair) -> i32` returning the two components added.
+//! ── NEW RULE, STARTING CH12 ───────────────────────────────────────────
+//! You finished ch11 (Testing). From here on, YOU write the tests. The
+//! implementation is already written — and hidden — so your job is to pin
+//! down its behaviour with a test suite good enough to catch a bug.
+//!
+//! HOW IT'S GRADED: the harness runs your `check` against TWO hidden impls
+//! of `to_cm` — the correct one and one with a single planted bug. Your
+//! tests must PASS on the correct impl and FAIL on the buggy one. A suite
+//! that passes on both tests nothing and is rejected; so is an empty one.
+//!
+//! ── THE CONTRACT (test against THIS, not the code) ────────────────────
+//!   to_cm(m: f64) -> f64
+//!     Interprets `m` as a length in METERS and returns the same length in
+//!     CENTIMETRES. There are exactly 100 cm in a metre, so:
+//!         to_cm(3.0)  == 300.0
+//!         to_cm(0.5)  ==  50.0
+//!         to_cm(0.0)  ==   0.0
+//!         to_cm(-2.0) == -200.0   (sign is preserved — it's a plain scale)
+//!     The mapping is purely multiplicative: result == m * 100.0. No rounding,
+//!     no offset, no clamping.
+//!
+//! ── YOUR JOB ──────────────────────────────────────────────────────────
+//! Fill `check` with assertions covering at least:
+//!   • a whole-number metre value (e.g. 3.0 → 300.0)
+//!   • a fractional value (e.g. 0.5 → 50.0)  ← distinguishes ×100 from +100
+//!   • zero (0.0 → 0.0)
+//!   • a NEGATIVE value (e.g. -2.0 → -200.0) — the bug most likely breaks this
+//! Always go through the `to_cm` parameter — never the hidden module — so the
+//! same tests run against both impls.
 
-// TODO 1: define Meters newtype + impl to_cm.
+use rust_playground::twin;
 
-// TODO 2: define the Pair type alias for (i32, i32).
+/// Signature of the function under test: metres in, centimetres out.
+type ToCm = fn(f64) -> f64;
 
-fn sum_pair(p: Pair) -> i32 {
-    todo!("add the two tuple components and return the result")
+/// YOUR TEST SUITE. Assert on `to_cm`'s behaviour per the contract above.
+fn check(to_cm: ToCm) {
+    todo!(
+        "write assertions using `to_cm`, e.g.\n\
+         assert_eq!(to_cm(3.0), 300.0);\n\
+         assert_eq!(to_cm(0.5), 50.0);\n\
+         // ...now cover zero and a negative value"
+    );
 }
 
 fn main() {
-    assert_eq!(Meters(3.0).to_cm(), 300.0, "3 meters = 300 cm");
-    assert_eq!(Meters(0.5).to_cm(), 50.0);
+    twin::verify("ch20_task03", check, impls::good as ToCm, impls::bug as ToCm);
+}
 
-    assert_eq!(sum_pair((4, 6)), 10, "alias accepts a plain (i32, i32)");
-    assert_eq!(sum_pair((-1, 1)), 0);
-    println!("✓ ALL CHECKS PASSED — task03 done. Next: cargo run --example ch20_task04_function_pointers_and_returning_closures");
+// ──────────────────────────────────────────────────────────────────────
+// DON'T READ THIS. Write your tests from the CONTRACT above; let the
+// harness tell you whether they catch the bug.
+#[doc(hidden)]
+mod impls {
+    /// Correct: a metre is 100 cm, so scale by 100.
+    pub fn good(m: f64) -> f64 {
+        m * 100.0
+    }
+    /// planted bug: uses the absolute value, so negatives lose their sign.
+    pub fn bug(m: f64) -> f64 {
+        m.abs() * 100.0
+    }
 }
