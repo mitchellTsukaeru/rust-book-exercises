@@ -1,0 +1,303 @@
+[package]
+name = "rust-playground"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+# --- Exercises ---------------------------------------------------------------
+# Examples in subdirs (examples/chapterNN/*) are NOT auto-discovered by Cargo,
+# so each is declared here. Run with:  cargo run --example <name>
+# Naming: ch<NN>_<task>  keeps tasks unique across chapters.
+
+[[example]]
+name = "ch04_task01_move"
+path = "examples/chapter04/task01_move.rs"
+
+[[example]]
+name = "ch04_task02_clone_copy"
+path = "examples/chapter04/task02_clone_copy.rs"
+
+[[example]]
+name = "ch04_task03_borrow"
+path = "examples/chapter04/task03_borrow.rs"
+
+[[example]]
+name = "ch04_task04_mut_borrow"
+path = "examples/chapter04/task04_mut_borrow.rs"
+
+[[example]]
+name = "ch04_task05_slices"
+path = "examples/chapter04/task05_slices.rs"
+
+[[example]]
+name = "ch04_task06_array_slice"
+path = "examples/chapter04/task06_array_slice.rs"
+
+[[example]]
+name = "ch05_task01_define"
+path = "examples/chapter05/task01_define.rs"
+
+[[example]]
+name = "ch05_task02_shorthand"
+path = "examples/chapter05/task02_shorthand.rs"
+
+[[example]]
+name = "ch05_task03_update"
+path = "examples/chapter05/task03_update.rs"
+
+[[example]]
+name = "ch05_task04_tuple_structs"
+path = "examples/chapter05/task04_tuple_structs.rs"
+
+[[example]]
+name = "ch05_task05_unit_struct"
+path = "examples/chapter05/task05_unit_struct.rs"
+
+[[example]]
+name = "ch05_task06_rectangle"
+path = "examples/chapter05/task06_rectangle.rs"
+
+[[example]]
+name = "ch05_task07_methods"
+path = "examples/chapter05/task07_methods.rs"
+
+[[example]]
+name = "ch05_task08_associated"
+path = "examples/chapter05/task08_associated.rs"
+
+[[example]]
+name = "ch06_task01_define_enum"
+path = "examples/chapter06/task01_define_enum.rs"
+
+[[example]]
+name = "ch06_task02_enum_data"
+path = "examples/chapter06/task02_enum_data.rs"
+
+[[example]]
+name = "ch06_task03_option"
+path = "examples/chapter06/task03_option.rs"
+
+[[example]]
+name = "ch06_task04_match_binding"
+path = "examples/chapter06/task04_match_binding.rs"
+
+[[example]]
+name = "ch06_task05_catch_all"
+path = "examples/chapter06/task05_catch_all.rs"
+
+[[example]]
+name = "ch06_task06_if_let"
+path = "examples/chapter06/task06_if_let.rs"
+
+[[example]]
+name = "ch06_task07_let_else"
+path = "examples/chapter06/task07_let_else.rs"
+
+[[example]]
+name = "ch08_task01_vec_basics"
+path = "examples/chapter08/task01_vec_basics.rs"
+
+[[example]]
+name = "ch08_task02_vec_iterate"
+path = "examples/chapter08/task02_vec_iterate.rs"
+
+[[example]]
+name = "ch08_task03_vec_enum"
+path = "examples/chapter08/task03_vec_enum.rs"
+
+[[example]]
+name = "ch08_task04_string_basics"
+path = "examples/chapter08/task04_string_basics.rs"
+
+[[example]]
+name = "ch08_task05_string_utf8"
+path = "examples/chapter08/task05_string_utf8.rs"
+
+[[example]]
+name = "ch08_task06_hashmap_basics"
+path = "examples/chapter08/task06_hashmap_basics.rs"
+
+[[example]]
+name = "ch08_task07_hashmap_entry"
+path = "examples/chapter08/task07_hashmap_entry.rs"
+
+[[example]]
+name = "ch08_task08_word_count"
+path = "examples/chapter08/task08_word_count.rs"
+
+[[example]]
+name = "ch03_task01_variables_mutability"
+path = "examples/chapter03/task01_variables_mutability.rs"
+
+[[example]]
+name = "ch03_task02_data_types"
+path = "examples/chapter03/task02_data_types.rs"
+
+[[example]]
+name = "ch03_task03_functions"
+path = "examples/chapter03/task03_functions.rs"
+
+[[example]]
+name = "ch03_task04_control_flow_if"
+path = "examples/chapter03/task04_control_flow_if.rs"
+
+[[example]]
+name = "ch03_task05_loops"
+path = "examples/chapter03/task05_loops.rs"
+
+[[example]]
+name = "ch09_task01_result_match"
+path = "examples/chapter09/task01_result_match.rs"
+
+[[example]]
+name = "ch09_task02_question_mark"
+path = "examples/chapter09/task02_question_mark.rs"
+
+[[example]]
+name = "ch09_task03_combinators"
+path = "examples/chapter09/task03_combinators.rs"
+
+[[example]]
+name = "ch09_task04_option_to_result"
+path = "examples/chapter09/task04_option_to_result.rs"
+
+[[example]]
+name = "ch09_task05_custom_error"
+path = "examples/chapter09/task05_custom_error.rs"
+
+[[example]]
+name = "ch10_task01_generic_fn"
+path = "examples/chapter10/task01_generic_fn.rs"
+
+[[example]]
+name = "ch10_task02_generic_struct"
+path = "examples/chapter10/task02_generic_struct.rs"
+
+[[example]]
+name = "ch10_task03_trait_define"
+path = "examples/chapter10/task03_trait_define.rs"
+
+[[example]]
+name = "ch10_task04_trait_bounds"
+path = "examples/chapter10/task04_trait_bounds.rs"
+
+[[example]]
+name = "ch10_task05_lifetimes_fn"
+path = "examples/chapter10/task05_lifetimes_fn.rs"
+
+[[example]]
+name = "ch10_task06_lifetime_struct"
+path = "examples/chapter10/task06_lifetime_struct.rs"
+
+[[example]]
+name = "ch12_task01_search"
+path = "examples/chapter12/task01_search.rs"
+
+[[example]]
+name = "ch12_task02_search_ci"
+path = "examples/chapter12/task02_search_ci.rs"
+
+[[example]]
+name = "ch12_task03_config"
+path = "examples/chapter12/task03_config.rs"
+
+[[example]]
+name = "ch13_task01_closures_basics"
+path = "examples/chapter13/task01_closures_basics.rs"
+
+[[example]]
+name = "ch13_task02_fn_traits"
+path = "examples/chapter13/task02_fn_traits.rs"
+
+[[example]]
+name = "ch13_task03_iterator_adapters"
+path = "examples/chapter13/task03_iterator_adapters.rs"
+
+[[example]]
+name = "ch13_task04_iterator_consumers"
+path = "examples/chapter13/task04_iterator_consumers.rs"
+
+[[example]]
+name = "ch13_task05_custom_iterator"
+path = "examples/chapter13/task05_custom_iterator.rs"
+
+[[example]]
+name = "ch15_task01_box_cons_list"
+path = "examples/chapter15/task01_box_cons_list.rs"
+
+[[example]]
+name = "ch15_task02_deref_mybox"
+path = "examples/chapter15/task02_deref_mybox.rs"
+
+[[example]]
+name = "ch15_task03_rc_shared"
+path = "examples/chapter15/task03_rc_shared.rs"
+
+[[example]]
+name = "ch15_task04_refcell_mutate"
+path = "examples/chapter15/task04_refcell_mutate.rs"
+
+[[example]]
+name = "ch15_task05_rc_refcell"
+path = "examples/chapter15/task05_rc_refcell.rs"
+
+[[example]]
+name = "ch16_task01_threads_join"
+path = "examples/chapter16/task01_threads_join.rs"
+
+[[example]]
+name = "ch16_task02_channels"
+path = "examples/chapter16/task02_channels.rs"
+
+[[example]]
+name = "ch16_task03_mutex_arc"
+path = "examples/chapter16/task03_mutex_arc.rs"
+
+[[example]]
+name = "ch18_task01_encapsulation"
+path = "examples/chapter18/task01_encapsulation.rs"
+
+[[example]]
+name = "ch18_task02_trait_objects"
+path = "examples/chapter18/task02_trait_objects.rs"
+
+[[example]]
+name = "ch18_task03_state_pattern"
+path = "examples/chapter18/task03_state_pattern.rs"
+
+[[example]]
+name = "ch19_task01_literals_ranges_or"
+path = "examples/chapter19/task01_literals_ranges_or.rs"
+
+[[example]]
+name = "ch19_task02_destructuring"
+path = "examples/chapter19/task02_destructuring.rs"
+
+[[example]]
+name = "ch19_task03_guards_and_at"
+path = "examples/chapter19/task03_guards_and_at.rs"
+
+[[example]]
+name = "ch19_task04_ignoring"
+path = "examples/chapter19/task04_ignoring.rs"
+
+[[example]]
+name = "ch20_task01_unsafe_raw_pointers"
+path = "examples/chapter20/task01_unsafe_raw_pointers.rs"
+
+[[example]]
+name = "ch20_task02_operator_overload"
+path = "examples/chapter20/task02_operator_overload.rs"
+
+[[example]]
+name = "ch20_task03_newtype_and_alias"
+path = "examples/chapter20/task03_newtype_and_alias.rs"
+
+[[example]]
+name = "ch20_task04_function_pointers_and_returning_closures"
+path = "examples/chapter20/task04_function_pointers_and_returning_closures.rs"
+
+[[example]]
+name = "ch21_task01_thread_pool"
+path = "examples/chapter21/task01_thread_pool.rs"
