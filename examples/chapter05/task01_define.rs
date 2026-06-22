@@ -30,17 +30,11 @@ struct User {
 }
 
 fn build_user(email: String, username: String) -> User {
-    User {
-        active: true,
-        username,
-        email,
-        sign_in_count: 1,
-    }
+    todo!("return a User with sign_in_count = 1 and active = true")
 }
 
 fn deactivate(mut user: User) -> User {
-    user.active = false;
-    user
+    todo!("set active = false and return the user")
 }
 
 fn main() {

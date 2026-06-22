@@ -30,16 +30,15 @@ struct Rectangle {
 
 impl Rectangle {
     fn area(&self) -> u32 {
-        self.width * self.height
+        todo!("return width * height")
     }
 
     fn can_hold(&self, other: &Rectangle) -> bool {
-        self.width > other.width && self.height > other.height
+        todo!("true if other fits strictly inside self")
     }
 
     fn scale(&mut self, factor: u32) {
-        self.width = self.width.saturating_mul(factor);
-        self.height = self.height.saturating_mul(factor);
+        todo!("multiply both dimensions in place by factor")
     }
 }
 

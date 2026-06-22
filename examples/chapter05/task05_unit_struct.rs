@@ -20,7 +20,7 @@
 struct Marker;
 
 fn make_marker() -> Marker {
-    Marker
+    todo!("return a Marker value")
 }
 
 fn main() {

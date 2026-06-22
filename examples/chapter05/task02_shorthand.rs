@@ -19,10 +19,7 @@ struct Point {
 }
 
 fn new_point(x: i32, y: i32) -> Point {
-    Point {
-        x,
-        y,
-    }
+    todo!("build a Point using field init shorthand")
 }
 
 fn main() {

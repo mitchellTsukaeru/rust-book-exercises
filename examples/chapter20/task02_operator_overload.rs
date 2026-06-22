@@ -24,9 +24,18 @@
 //!   2. `impl std::ops::Add for Point` so `+` adds the fields componentwise.
 //!      Set `type Output = Point;` and write `add`.
 
-// TODO 1: derive Debug + PartialEq, define Point.
+#[derive(Debug, PartialEq)]
+struct Point {
+    x: i32,
+    y: i32,
+}
 
-// TODO 2: impl std::ops::Add for Point (type Output = Point; fn add ...).
+impl std::ops::Add for Point {
+    type Output = Point;
+    fn add(self, other: Point) -> Point {
+        todo!("add fields componentwise into a new Point")
+    }
+}
 
 fn main() {
     let sum = Point { x: 1, y: 0 } + Point { x: 2, y: 3 };

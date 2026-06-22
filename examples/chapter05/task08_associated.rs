@@ -30,11 +30,11 @@ struct Rectangle {
 
 impl Rectangle {
     fn new(width: u32, height: u32) -> Self {
-        Self { width: width, height:height }
+        todo!("construct a Rectangle from width and height")
     }
 
     fn square(size: u32) -> Self {
-        Self {width: size, height:size }
+        todo!("construct a Rectangle with equal sides")
     }
 
     fn area(&self) -> u32 {

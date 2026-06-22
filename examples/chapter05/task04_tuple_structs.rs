@@ -22,8 +22,7 @@
 struct Rgb(u8, u8, u8);
 
 fn luminance(Rgb(r, g, b): Rgb) -> u8 {
-    let sum = u16::from(r) + u16::from(g) + u16::from(b);
-    (sum / 3) as u8
+    todo!("average r, g, b — sum as u16 to avoid overflow, divide by 3, then `as u8`")
 }
 
 fn main() {

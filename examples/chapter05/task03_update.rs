@@ -26,10 +26,7 @@ struct Config {
 }
 
 fn promote(base: Config, level: u32) -> Config {
-    Config {
-        level,
-        ..base
-    }
+    todo!("return a Config like `base` but with the new level — use `..base`")
 }
 
 fn main() {

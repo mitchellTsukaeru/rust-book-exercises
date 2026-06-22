@@ -35,11 +35,19 @@ struct Article {
     headline: String,
 }
 
-// TODO 1: define trait Summary with a default summarize method.
+trait Summary {
+    fn summarize(&self) -> String {
+        todo!("return the default \"(read more...)\"")
+    }
+}
 
-// TODO 2: impl Summary for Tweet, overriding summarize.
+impl Summary for Tweet {
+    fn summarize(&self) -> String {
+        todo!("override: return the user prefixed with '@', e.g. via format!")
+    }
+}
 
-// TODO 3: impl Summary for Article, using the default.
+impl Summary for Article {}
 
 fn main() {
     let tweet = Tweet { user: String::from("ferris") };

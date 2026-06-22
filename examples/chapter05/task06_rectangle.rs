@@ -30,11 +30,11 @@ struct Rectangle {
 }
 
 fn area(r: &Rectangle) -> u32 {
-    r.width * r.height
+    todo!("return width * height of the borrowed rectangle")
 }
 
 fn debug_string(r: &Rectangle) -> String {
-    format!("{:?}", r)
+    todo!("return a debug-formatted string of the rectangle using format!")
 }
 
 fn main() {
