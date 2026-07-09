@@ -38,6 +38,36 @@ Open the file named in the error (e.g. `examples/chapter05/task01_define.rs`),
 read the header, replace each `todo!(...)` with real code, and re-run until it
 passes. Then move to the next.
 
+## Progress tracker (TUI)
+
+A zero-dependency terminal UI to see everything at a glance, run tasks, and
+remember what's done:
+
+```bash
+cargo run --bin tracker
+```
+
+It lists every chapter with a completion gauge. Run a task from inside it and it
+**auto-checks** the result (`cargo run --example …` exiting 0 = done) and
+**saves progress to `progress.txt`** — a plain, human-readable file that's
+restored next launch. `progress.txt` is git-ignored, so your progress stays
+local.
+
+Statuses: `✓` DONE · `✗` FAILING (code written but checks fail) · `○` TODO
+(still has `todo!()`) · `?` not run yet.
+
+| Key | Action |
+|-----|--------|
+| `j`/`k`, `↑`/`↓` | move · `g`/`G` jump top/bottom |
+| `Enter`/`Space` | expand a chapter, or run the selected task |
+| `r` / `R` | run selected task / run **all** tasks |
+| `e` | open the selected task in **nvim** (nvim required) |
+| `s` / `q` | save / quit (also saves) |
+
+Built with std only — same "no external crates" rule as the exercises. It
+tracks the `[[example]]` tasks; the three ch11 tasks run via `cargo test` (see
+below) and aren't in the tracker yet.
+
 ## Curriculum
 
 Recommended order: do **ch04 (Ownership) early** — everything leans on it.
@@ -96,7 +126,9 @@ git show solutions:examples/chapter05/task01_define.rs
 examples/chapterNN/taskMM_*.rs   one exercise per file (run via cargo run --example)
 tests/chapter11_*.rs             chapter 11 — runs via cargo test
 src/lib.rs                       curriculum overview + conventions
+src/bin/tracker.rs               progress-tracker TUI (cargo run --bin tracker)
 Cargo.toml                       one [[example]] entry per exercise
+progress.txt                     tracker's saved progress (git-ignored, auto-created)
 ```
 
 Examples in subdirectories aren't auto-discovered by Cargo, so each is declared
@@ -112,4 +144,7 @@ in `Cargo.toml`. Names are `chNN_taskMM_*` to stay unique across chapters.
 ## Requirements
 
 A recent stable Rust toolchain (edition 2024). Install via [rustup](https://rustup.rs/).
-No external crates — everything uses `std`.
+No external crates — everything uses `std`, including the tracker TUI.
+
+The tracker's `e` (open in editor) key needs `nvim` on your `PATH`; every other
+feature works without it.

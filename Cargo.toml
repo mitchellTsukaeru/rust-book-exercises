@@ -5,6 +5,13 @@ edition = "2024"
 
 [dependencies]
 
+# --- Progress tracker TUI ----------------------------------------------------
+# Zero-dependency (std only) terminal UI to track exercise progress.
+#   cargo run --bin tracker
+[[bin]]
+name = "tracker"
+path = "src/bin/tracker.rs"
+
 # --- Exercises ---------------------------------------------------------------
 # Examples in subdirs (examples/chapterNN/*) are NOT auto-discovered by Cargo,
 # so each is declared here. Run with:  cargo run --example <name>
