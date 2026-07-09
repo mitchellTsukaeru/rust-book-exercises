@@ -126,7 +126,9 @@ git show solutions:examples/chapter05/task01_define.rs
 examples/chapterNN/taskMM_*.rs   one exercise per file (run via cargo run --example)
 tests/chapter11_*.rs             chapter 11 — runs via cargo test
 src/lib.rs                       curriculum overview + conventions
+src/bin/tracker.rs               progress-tracker TUI (cargo run --bin tracker)
 Cargo.toml                       one [[example]] entry per exercise
+progress.txt                     tracker's saved progress (git-ignored, auto-created)
 ```
 
 Examples in subdirectories aren't auto-discovered by Cargo, so each is declared
@@ -142,4 +144,7 @@ in `Cargo.toml`. Names are `chNN_taskMM_*` to stay unique across chapters.
 ## Requirements
 
 A recent stable Rust toolchain (edition 2024). Install via [rustup](https://rustup.rs/).
-No external crates — everything uses `std`.
+No external crates — everything uses `std`, including the tracker TUI.
+
+The tracker's `e` (open in editor) key needs `nvim` on your `PATH`; every other
+feature works without it.
