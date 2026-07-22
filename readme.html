@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>README</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<h1 id="rust-book-exercises">Rust Book — Exercises</h1>
+<p>Learn-by-doing exercises for <a
+href="https://doc.rust-lang.org/book/"><em>The Rust Programming
+Language</em></a> (the official book), covering chapters 03–21. Every
+concept is a small, self-checking program you complete yourself.</p>
+<p>Each task is a standalone file with three parts:</p>
+<ol type="1">
+<li>A <strong>lecture header</strong> (<code>//!</code> doc comment)
+explaining the concept with examples.</li>
+<li><code>todo!()</code> <strong>stubs</strong> marking exactly what you
+implement.</li>
+<li>A self-checking <strong><code>main()</code></strong> (or
+<code>#[test]</code>s) that asserts your work.</li>
+</ol>
+<p>Fill the stubs until the program prints
+<code>✓ ALL CHECKS PASSED</code>. A broken task never blocks another —
+do them in any order.</p>
+<h3 id="after-ch11-the-tasks-flip-you-write-the-tests">After ch11, the
+tasks flip: <em>you</em> write the tests</h3>
+<p>ch11 is the Testing chapter. From <strong>ch12 on</strong>, most
+tasks invert the model: the implementation is already written (and
+hidden), and <strong>you write the test suite</strong>. A buggy-twin
+harness grades it — it runs your tests against a correct implementation
+(they must <strong>pass</strong>) and against one with a single planted
+bug (they must <strong>fail</strong>, i.e. catch it). A suite that
+passes on both tests nothing and is rejected, as is an empty one. Read
+the <code>THE CONTRACT</code> block in each file’s header and fill
+<code>check(...)</code>. (A few ch12+ tasks — concurrency timing,
+pure-syntax drills — stay author-checked, since a buggy twin isn’t
+meaningful.)</p>
+<h2 id="quick-start">Quick start</h2>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone git@github.com:mitchellTsukaeru/rust-book-exercises.git</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> rust-book-exercises</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">cargo</span> run <span class="at">--example</span> ch05_task01_define   <span class="co"># run one exercise</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">cargo</span> run <span class="at">--example</span>                      <span class="co"># list every exercise name</span></span></code></pre></div>
+<p>Open the file named in the error
+(e.g. <code>examples/chapter05/task01_define.rs</code>), read the
+header, replace each <code>todo!(...)</code> with real code, and re-run
+until it passes. Then move to the next.</p>
+<h2 id="progress-tracker-tui">Progress tracker (TUI)</h2>
+<p>A zero-dependency terminal UI to see everything at a glance, run
+tasks, and remember what’s done:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cargo</span> run <span class="at">--bin</span> tracker</span></code></pre></div>
+<p>It lists every chapter with a completion gauge. Run a task from
+inside it and it <strong>auto-checks</strong> the result
+(<code>cargo run --example …</code> exiting 0 = done) and <strong>saves
+progress to <code>progress.txt</code></strong> — a plain, human-readable
+file that’s restored next launch. <code>progress.txt</code> is
+git-ignored, so your progress stays local.</p>
+<p>Statuses: <code>✓</code> DONE · <code>✗</code> FAILING (code written
+but checks fail) · <code>○</code> TODO (still has <code>todo!()</code>)
+· <code>?</code> not run yet.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>j</code>/<code>k</code>, <code>↑</code>/<code>↓</code></td>
+<td>move · <code>g</code>/<code>G</code> jump top/bottom</td>
+</tr>
+<tr>
+<td><code>Enter</code>/<code>Space</code></td>
+<td>expand a chapter, or run the selected task</td>
+</tr>
+<tr>
+<td><code>r</code> / <code>R</code></td>
+<td>run selected task / run <strong>all</strong> tasks</td>
+</tr>
+<tr>
+<td><code>e</code></td>
+<td>open the selected task in <strong>nvim</strong> (nvim required)</td>
+</tr>
+<tr>
+<td><code>s</code> / <code>q</code></td>
+<td>save / quit (also saves)</td>
+</tr>
+</tbody>
+</table>
+<p>Built with std only — same “no external crates” rule as the
+exercises. It tracks the <code>[[example]]</code> tasks; the three ch11
+tasks run via <code>cargo test</code> (see below) and aren’t in the
+tracker yet.</p>
+<h2 id="curriculum">Curriculum</h2>
+<p>Recommended order: do <strong>ch04 (Ownership) early</strong> —
+everything leans on it.</p>
+<table>
+<thead>
+<tr>
+<th>Ch</th>
+<th>Topic</th>
+<th>Start with</th>
+<th>Tasks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>03</td>
+<td>Common concepts</td>
+<td><code>ch03_task01_variables_mutability</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td>04</td>
+<td>Ownership</td>
+<td><code>ch04_task01_move</code></td>
+<td>6</td>
+</tr>
+<tr>
+<td>05</td>
+<td>Structs</td>
+<td><code>ch05_task01_define</code></td>
+<td>8</td>
+</tr>
+<tr>
+<td>06</td>
+<td>Enums &amp; matching</td>
+<td><code>ch06_task01_define_enum</code></td>
+<td>7</td>
+</tr>
+<tr>
+<td>08</td>
+<td>Collections</td>
+<td><code>ch08_task01_vec_basics</code></td>
+<td>8</td>
+</tr>
+<tr>
+<td>09</td>
+<td>Error handling</td>
+<td><code>ch09_task01_result_match</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Generics / traits / lifetimes</td>
+<td><code>ch10_task01_generic_fn</code></td>
+<td>6</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Writing tests</td>
+<td><code>cargo test</code> — see below</td>
+<td>3</td>
+</tr>
+<tr>
+<td>12</td>
+<td>minigrep (core)</td>
+<td><code>ch12_task01_search</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Closures &amp; iterators</td>
+<td><code>ch13_task01_closures_basics</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Smart pointers</td>
+<td><code>ch15_task01_box_cons_list</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Concurrency</td>
+<td><code>ch16_task01_threads_join</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td>18</td>
+<td>OOP features</td>
+<td><code>ch18_task01_encapsulation</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Patterns &amp; matching</td>
+<td><code>ch19_task01_literals_ranges_or</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Advanced features</td>
+<td><code>ch20_task01_unsafe_raw_pointers</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Final project</td>
+<td><code>ch21_task01_thread_pool</code> + <code>GUIDE.md</code></td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Chapter 11 is different.</strong> It teaches the test
+framework itself, so it lives in <code>tests/</code> and runs with
+<code>cargo test</code>, not <code>cargo run</code>:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cargo</span> test <span class="at">--test</span> chapter11_task01_assertions</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">cargo</span> test <span class="at">--test</span> chapter11_task02_should_panic</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">cargo</span> test <span class="at">--test</span> chapter11_task03_result_tests</span></code></pre></div>
+<p><strong>Not scaffolded</strong> (don’t fit auto-checked single-file
+exercises): ch01 setup · ch02 guessing game (stdin/rand) · ch07 modules
+(file layout) · ch14 cargo/crates.io (tooling) · ch17 async (needs an
+executor crate). Chapter 21’s full web server is written out as a
+walkthrough in <code>examples/chapter21/GUIDE.md</code>.</p>
+<h2 id="branches">Branches</h2>
+<table>
+<colgroup>
+<col style="width: 44%" />
+<col style="width: 55%" />
+</colgroup>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>main</code></td>
+<td>Clean scaffold — every task reset to <code>todo!()</code>.
+<strong>Start here.</strong></td>
+</tr>
+<tr>
+<td><code>solutions</code></td>
+<td>A worked-through reference (ch05 / ch10 / ch20 filled in).</td>
+</tr>
+</tbody>
+</table>
+<p>To <strong>restart from scratch</strong> at any time, just re-clone
+<code>main</code> (or <code>git checkout main -- examples tests</code>).
+Stuck on a task? Peek at the same file on the <code>solutions</code>
+branch:</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> show solutions:examples/chapter05/task01_define.rs</span></code></pre></div>
+<h2 id="layout">Layout</h2>
+<pre><code>examples/chapterNN/taskMM_*.rs   one exercise per file (run via cargo run --example)
+tests/chapter11_*.rs             chapter 11 — runs via cargo test
+src/lib.rs                       curriculum overview + conventions
+src/bin/tracker.rs               progress-tracker TUI (cargo run --bin tracker)
+Cargo.toml                       one [[example]] entry per exercise
+progress.txt                     tracker&#39;s saved progress (git-ignored, auto-created)</code></pre>
+<p>Examples in subdirectories aren’t auto-discovered by Cargo, so each
+is declared in <code>Cargo.toml</code>. Names are
+<code>chNN_taskMM_*</code> to stay unique across chapters.</p>
+<h3 id="adding-a-chapter">Adding a chapter</h3>
+<ol type="1">
+<li><code>mkdir examples/chapterNN</code>, drop in
+<code>taskMM_*.rs</code> files.</li>
+<li>Add a <code>[[example]]</code> entry per file to
+<code>Cargo.toml</code> (name it <code>chNN_*</code>).</li>
+<li>Follow the existing file shape: <code>//!</code> lecture header →
+<code>todo!()</code> stubs → self-checking <code>main()</code> ending in
+<code>println!("✓ ALL CHECKS PASSED …")</code>.</li>
+</ol>
+<h2 id="requirements">Requirements</h2>
+<p>A recent stable Rust toolchain (edition 2024). Install via <a
+href="https://rustup.rs/">rustup</a>. No external crates — everything
+uses <code>std</code>, including the tracker TUI.</p>
+<p>The tracker’s <code>e</code> (open in editor) key needs
+<code>nvim</code> on your <code>PATH</code>; every other feature works
+without it.</p>
+</body>
+</html>
